@@ -30,7 +30,10 @@ import reactor.core.publisher.Mono;
 @Order(-2)
 public class DownstreamUnavailableExceptionHandler implements WebExceptionHandler {
 
-    private static final ApiError SERVICE_UNAVAILABLE_ERROR = new ApiError("SERVICE_UNAVAILABLE", "Service is temporarily unavailable", null);
+    private static final ApiResponse<Object> SERVICE_UNAVAILABLE_RESPONSE = ApiResponse.error(
+        ApiResponseStatus.SERVICE_UNAVAILABLE,
+        List.of(new ApiError("SERVICE_UNAVAILABLE", "Service is temporarily unavailable", null))
+    );
 
     private final ApiResponseWriter apiResponseWriter;
 
@@ -61,7 +64,7 @@ public class DownstreamUnavailableExceptionHandler implements WebExceptionHandle
 
         response.setStatusCode(HttpStatus.SERVICE_UNAVAILABLE);
 
-        return apiResponseWriter.write(response, ApiResponse.error(ApiResponseStatus.SERVICE_UNAVAILABLE, List.of(SERVICE_UNAVAILABLE_ERROR)));
+        return apiResponseWriter.write(response, SERVICE_UNAVAILABLE_RESPONSE);
     }
 
     /**
