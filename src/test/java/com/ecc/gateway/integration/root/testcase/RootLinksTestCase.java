@@ -79,9 +79,25 @@ public record RootLinksTestCase(
     private static String rootLinksJson(String baseUrl) {
         String jobsJson = "\"jobs\":{\"href\":\"" + baseUrl + "/api/jobs\"}";
         String jobJson = "\"job\":{\"href\":\"" + baseUrl + "/api/jobs/{jobId}\",\"templated\":true}";
+        String jobRunsJson = "\"jobRuns\":{\"href\":\"" + baseUrl + "/api/job-runs\"}";
+        String jobRunJson = "\"jobRun\":{\"href\":\"" + baseUrl + "/api/job-runs/{runId}\",\"templated\":true}";
         String companiesJson = "\"companies\":{\"href\":\"" + baseUrl + "/api/companies\"}";
         String marketsJson = "\"markets\":{\"href\":\"" + baseUrl + "/api/markets\"}";
 
-        return "{\"status\":\"OK\",\"data\":{\"_links\":{" + jobsJson + "," + jobJson + "," + companiesJson + "," + marketsJson + "}},\"errors\":[]}";
+        return (
+            "{\"status\":\"OK\",\"data\":{\"_links\":{" +
+            jobsJson +
+            "," +
+            jobJson +
+            "," +
+            jobRunsJson +
+            "," +
+            jobRunJson +
+            "," +
+            companiesJson +
+            "," +
+            marketsJson +
+            "}},\"errors\":[]}"
+        );
     }
 }

@@ -6,6 +6,8 @@ api:
   resources:
     jobs: /api/jobs
     job: /api/jobs/{jobId}
+    jobRuns: /api/job-runs
+    jobRun: /api/job-runs/{runId}
     companies: /api/companies
     markets: /api/markets
 
@@ -29,7 +31,7 @@ spring:
             - id: job-api
               uri: ${JOB_SERVICE_URI:http://job-service:8080}
               predicates:
-                - Path=/api/jobs/**
+                - Path=/api/jobs/**,/api/job-runs/**
               filters:
                 - PreserveHostHeader
 

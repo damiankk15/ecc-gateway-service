@@ -32,6 +32,7 @@ public record RouteTestCase(
     private static final String JOBS_PATH_V = "/api/jobs";
     private static final String JOB_PATH_V = "/api/jobs/42";
     private static final String JOBS_WITH_QUERY_PATH_V = "/api/jobs?page=1&size=20";
+    private static final String JOB_RUN_LOGS_PATH_V = "/api/job-runs/7/logs?size=1000";
     private static final String COMPANIES_PATH_V = "/api/companies";
     private static final String COMPANY_EVALUATION_PATH_V = "/api/companies/1/evaluation?year=2025";
     private static final String MARKETS_PATH_V = "/api/markets";
@@ -55,6 +56,7 @@ public record RouteTestCase(
                 argumentSet("Job list", jobListTestCase()),
                 argumentSet("Single job", singleJobTestCase()),
                 argumentSet("Job list with query string", jobListWithQueryStringTestCase()),
+                argumentSet("Run logs with query string", jobRunLogsTestCase()),
                 argumentSet("Company list", companyListTestCase()),
                 argumentSet("Company evaluation with query string", companyEvaluationTestCase()),
                 argumentSet("Market list", marketListTestCase()),
@@ -82,6 +84,10 @@ public record RouteTestCase(
 
     private static RouteTestCase jobListWithQueryStringTestCase() {
         return apiRoute(JOBS_WITH_QUERY_PATH_V, DownstreamStubs.JOB_SERVICE, JOBS_WITH_QUERY_PATH_V);
+    }
+
+    private static RouteTestCase jobRunLogsTestCase() {
+        return apiRoute(JOB_RUN_LOGS_PATH_V, DownstreamStubs.JOB_SERVICE, JOB_RUN_LOGS_PATH_V);
     }
 
     private static RouteTestCase companyListTestCase() {
