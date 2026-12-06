@@ -10,6 +10,20 @@ api:
     jobRun: /api/job-runs/{runId}
     companies: /api/companies
     markets: /api/markets
+    companyRecords: /api/data/companies
+    companyRecord: /api/data/companies/{id}
+    financialData: /api/data/financial-data
+    financialDataRecord: /api/data/financial-data/{id}
+    financialGrowths: /api/data/financial-growths
+    financialGrowth: /api/data/financial-growths/{id}
+    financialRatios: /api/data/financial-ratios
+    financialRatio: /api/data/financial-ratios/{id}
+    institutionalSponsorships: /api/data/institutional-sponsorships
+    institutionalSponsorship: /api/data/institutional-sponsorships/{id}
+    newProductsOrServices: /api/data/new-products-or-services
+    newProductOrService: /api/data/new-products-or-services/{id}
+    scoringData: /api/data/scoring-data
+    scoringDataRecord: /api/data/scoring-data/{id}
 
   cors:
     allowed-origins: []
@@ -38,7 +52,7 @@ spring:
             - id: company-api
               uri: ${COMPANY_SERVICE_URI:http://company-service:8080}
               predicates:
-                - Path=/api/companies/**,/api/markets/**
+                - Path=/api/companies/**,/api/markets/**,/api/data/**
               filters:
                 - PreserveHostHeader
 

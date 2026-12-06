@@ -52,6 +52,22 @@ public record UntrustedProxyRootLinksTestCase(
         String jobRunJson = "\"jobRun\":{\"href\":\"" + baseUrl + "/api/job-runs/{runId}\",\"templated\":true}";
         String companiesJson = "\"companies\":{\"href\":\"" + baseUrl + "/api/companies\"}";
         String marketsJson = "\"markets\":{\"href\":\"" + baseUrl + "/api/markets\"}";
+        String companyRecordsJson = "\"companyRecords\":{\"href\":\"" + baseUrl + "/api/data/companies\"}";
+        String companyRecordJson = "\"companyRecord\":{\"href\":\"" + baseUrl + "/api/data/companies/{id}\",\"templated\":true}";
+        String financialDataJson = "\"financialData\":{\"href\":\"" + baseUrl + "/api/data/financial-data\"}";
+        String financialDataRecordJson = "\"financialDataRecord\":{\"href\":\"" + baseUrl + "/api/data/financial-data/{id}\",\"templated\":true}";
+        String financialGrowthsJson = "\"financialGrowths\":{\"href\":\"" + baseUrl + "/api/data/financial-growths\"}";
+        String financialGrowthJson = "\"financialGrowth\":{\"href\":\"" + baseUrl + "/api/data/financial-growths/{id}\",\"templated\":true}";
+        String financialRatiosJson = "\"financialRatios\":{\"href\":\"" + baseUrl + "/api/data/financial-ratios\"}";
+        String financialRatioJson = "\"financialRatio\":{\"href\":\"" + baseUrl + "/api/data/financial-ratios/{id}\",\"templated\":true}";
+        String institutionalSponsorshipsJson = "\"institutionalSponsorships\":{\"href\":\"" + baseUrl + "/api/data/institutional-sponsorships\"}";
+        String institutionalSponsorshipJson =
+            "\"institutionalSponsorship\":{\"href\":\"" + baseUrl + "/api/data/institutional-sponsorships/{id}\",\"templated\":true}";
+        String newProductsOrServicesJson = "\"newProductsOrServices\":{\"href\":\"" + baseUrl + "/api/data/new-products-or-services\"}";
+        String newProductOrServiceJson =
+            "\"newProductOrService\":{\"href\":\"" + baseUrl + "/api/data/new-products-or-services/{id}\",\"templated\":true}";
+        String scoringDataJson = "\"scoringData\":{\"href\":\"" + baseUrl + "/api/data/scoring-data\"}";
+        String scoringDataRecordJson = "\"scoringDataRecord\":{\"href\":\"" + baseUrl + "/api/data/scoring-data/{id}\",\"templated\":true}";
 
         return (
             "{\"status\":\"OK\",\"data\":{\"_links\":{" +
@@ -66,6 +82,34 @@ public record UntrustedProxyRootLinksTestCase(
             companiesJson +
             "," +
             marketsJson +
+            "," +
+            companyRecordsJson +
+            "," +
+            companyRecordJson +
+            "," +
+            financialDataJson +
+            "," +
+            financialDataRecordJson +
+            "," +
+            financialGrowthsJson +
+            "," +
+            financialGrowthJson +
+            "," +
+            financialRatiosJson +
+            "," +
+            financialRatioJson +
+            "," +
+            institutionalSponsorshipsJson +
+            "," +
+            institutionalSponsorshipJson +
+            "," +
+            newProductsOrServicesJson +
+            "," +
+            newProductOrServiceJson +
+            "," +
+            scoringDataJson +
+            "," +
+            scoringDataRecordJson +
             "}},\"errors\":[]}"
         );
     }

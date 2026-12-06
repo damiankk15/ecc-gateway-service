@@ -36,6 +36,7 @@ public record RouteTestCase(
     private static final String COMPANIES_PATH_V = "/api/companies";
     private static final String COMPANY_EVALUATION_PATH_V = "/api/companies/1/evaluation?year=2025";
     private static final String MARKETS_PATH_V = "/api/markets";
+    private static final String DATA_RECORDS_PATH_V = "/api/data/financial-data?page=0&size=20&sort=fiscalYear,desc";
     private static final String JOB_SERVICE_DOCS_PATH_V = "/jobs/v3/api-docs";
     private static final String COMPANY_SERVICE_DOCS_PATH_V = "/companies/v3/api-docs";
     private static final String DOWNSTREAM_DOCS_PATH_V = "/v3/api-docs";
@@ -60,6 +61,7 @@ public record RouteTestCase(
                 argumentSet("Company list", companyListTestCase()),
                 argumentSet("Company evaluation with query string", companyEvaluationTestCase()),
                 argumentSet("Market list", marketListTestCase()),
+                argumentSet("Data management records with query string", dataRecordsTestCase()),
                 argumentSet("Job service api docs", jobServiceApiDocsTestCase()),
                 argumentSet("Company service api docs", companyServiceApiDocsTestCase())
             );
@@ -100,6 +102,10 @@ public record RouteTestCase(
 
     private static RouteTestCase marketListTestCase() {
         return apiRoute(MARKETS_PATH_V, DownstreamStubs.COMPANY_SERVICE, MARKETS_PATH_V);
+    }
+
+    private static RouteTestCase dataRecordsTestCase() {
+        return apiRoute(DATA_RECORDS_PATH_V, DownstreamStubs.COMPANY_SERVICE, DATA_RECORDS_PATH_V);
     }
 
     private static RouteTestCase jobServiceApiDocsTestCase() {
