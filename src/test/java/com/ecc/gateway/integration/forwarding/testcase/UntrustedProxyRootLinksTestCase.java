@@ -68,6 +68,14 @@ public record UntrustedProxyRootLinksTestCase(
             "\"newProductOrService\":{\"href\":\"" + baseUrl + "/api/data/new-products-or-services/{id}\",\"templated\":true}";
         String scoringDataJson = "\"scoringData\":{\"href\":\"" + baseUrl + "/api/data/scoring-data\"}";
         String scoringDataRecordJson = "\"scoringDataRecord\":{\"href\":\"" + baseUrl + "/api/data/scoring-data/{id}\",\"templated\":true}";
+        String companyScoresJson = "\"companyScores\":{\"href\":\"" + baseUrl + "/api/company-scores{?page,size,sort,filter,q}\",\"templated\":true}";
+        String companyScoreJson = "\"companyScore\":{\"href\":\"" + baseUrl + "/api/company-scores/{companyId}\",\"templated\":true}";
+        String marketDirectionsJson = "\"marketDirections\":{\"href\":\"" + baseUrl + "/api/market-directions\"}";
+        String companyDetailsJson = "\"companyDetails\":{\"href\":\"" + baseUrl + "/api/company-details/{companyId}\",\"templated\":true}";
+        String annualEarningsJson =
+            "\"annualEarnings\":{\"href\":\"" + baseUrl + "/api/annual-earnings{?basis,page,size,sort,filter,q}\",\"templated\":true}";
+        String reportingSeasonJson = "\"reportingSeason\":{\"href\":\"" + baseUrl + "/api/reporting-season{?fiscalYear}\",\"templated\":true}";
+        String watchlistJson = "\"watchlist\":{\"href\":\"" + baseUrl + "/api/watchlist\"}";
 
         return (
             "{\"status\":\"OK\",\"data\":{\"_links\":{" +
@@ -110,6 +118,20 @@ public record UntrustedProxyRootLinksTestCase(
             scoringDataJson +
             "," +
             scoringDataRecordJson +
+            "," +
+            companyScoresJson +
+            "," +
+            companyScoreJson +
+            "," +
+            marketDirectionsJson +
+            "," +
+            companyDetailsJson +
+            "," +
+            annualEarningsJson +
+            "," +
+            reportingSeasonJson +
+            "," +
+            watchlistJson +
             "}},\"errors\":[]}"
         );
     }

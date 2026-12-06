@@ -24,6 +24,13 @@ api:
     newProductOrService: /api/data/new-products-or-services/{id}
     scoringData: /api/data/scoring-data
     scoringDataRecord: /api/data/scoring-data/{id}
+    companyScores: /api/company-scores{?page,size,sort,filter,q}
+    companyScore: /api/company-scores/{companyId}
+    marketDirections: /api/market-directions
+    companyDetails: /api/company-details/{companyId}
+    annualEarnings: /api/annual-earnings{?basis,page,size,sort,filter,q}
+    reportingSeason: /api/reporting-season{?fiscalYear}
+    watchlist: /api/watchlist
 
   cors:
     allowed-origins: []
@@ -52,7 +59,7 @@ spring:
             - id: company-api
               uri: ${COMPANY_SERVICE_URI:http://company-service:8080}
               predicates:
-                - Path=/api/companies/**,/api/markets/**,/api/data/**
+                - Path=/api/companies/**,/api/markets/**,/api/data/**,/api/company-scores/**,/api/company-details/**,/api/market-directions/**,/api/annual-earnings/**,/api/reporting-season/**,/api/report-dates/**,/api/novelties/**,/api/watchlist/**
               filters:
                 - PreserveHostHeader
 
