@@ -10,6 +10,8 @@ api:
     jobRun: /api/job-runs/{runId}
     companies: /api/companies
     markets: /api/markets
+    marketsDictionary: /api/dictionaries/markets
+    companiesDictionary: /api/dictionaries/companies
     companyRecords: /api/data/companies
     companyRecord: /api/data/companies/{id}
     financialData: /api/data/financial-data
@@ -59,7 +61,7 @@ spring:
             - id: company-api
               uri: ${COMPANY_SERVICE_URI:http://company-service:8080}
               predicates:
-                - Path=/api/companies/**,/api/markets/**,/api/data/**,/api/company-scores/**,/api/company-details/**,/api/market-directions/**,/api/annual-earnings/**,/api/reporting-season/**,/api/report-dates/**,/api/novelties/**,/api/watchlist/**
+                - Path=/api/companies/**,/api/markets/**,/api/dictionaries/**,/api/data/**,/api/company-scores/**,/api/company-details/**,/api/market-directions/**,/api/annual-earnings/**,/api/reporting-season/**,/api/report-dates/**,/api/novelties/**,/api/watchlist/**
               filters:
                 - PreserveHostHeader
 

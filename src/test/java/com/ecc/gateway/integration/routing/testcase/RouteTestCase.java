@@ -36,6 +36,7 @@ public record RouteTestCase(
     private static final String COMPANIES_PATH_V = "/api/companies";
     private static final String COMPANY_EVALUATION_PATH_V = "/api/companies/1/evaluation?year=2025";
     private static final String MARKETS_PATH_V = "/api/markets";
+    private static final String COMPANIES_DICTIONARY_PATH_V = "/api/dictionaries/companies";
     private static final String DATA_RECORDS_PATH_V = "/api/data/financial-data?page=0&size=20&sort=fiscalYear,desc";
     private static final String COMPANY_SCORES_PATH_V = "/api/company-scores?page=0&size=25&sort=score,desc";
     private static final String WATCH_PATH_V = "/api/watchlist/42";
@@ -63,6 +64,7 @@ public record RouteTestCase(
                 argumentSet("Company list", companyListTestCase()),
                 argumentSet("Company evaluation with query string", companyEvaluationTestCase()),
                 argumentSet("Market list", marketListTestCase()),
+                argumentSet("Companies dictionary", companiesDictionaryTestCase()),
                 argumentSet("Data management records with query string", dataRecordsTestCase()),
                 argumentSet("Company scores with query string", companyScoresTestCase()),
                 argumentSet("Watch list entry", watchTestCase()),
@@ -106,6 +108,10 @@ public record RouteTestCase(
 
     private static RouteTestCase marketListTestCase() {
         return apiRoute(MARKETS_PATH_V, DownstreamStubs.COMPANY_SERVICE, MARKETS_PATH_V);
+    }
+
+    private static RouteTestCase companiesDictionaryTestCase() {
+        return apiRoute(COMPANIES_DICTIONARY_PATH_V, DownstreamStubs.COMPANY_SERVICE, COMPANIES_DICTIONARY_PATH_V);
     }
 
     private static RouteTestCase dataRecordsTestCase() {

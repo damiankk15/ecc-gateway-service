@@ -83,6 +83,8 @@ public record RootLinksTestCase(
         String jobRunJson = "\"jobRun\":{\"href\":\"" + baseUrl + "/api/job-runs/{runId}\",\"templated\":true}";
         String companiesJson = "\"companies\":{\"href\":\"" + baseUrl + "/api/companies\"}";
         String marketsJson = "\"markets\":{\"href\":\"" + baseUrl + "/api/markets\"}";
+        String marketsDictionaryJson = "\"marketsDictionary\":{\"href\":\"" + baseUrl + "/api/dictionaries/markets\"}";
+        String companiesDictionaryJson = "\"companiesDictionary\":{\"href\":\"" + baseUrl + "/api/dictionaries/companies\"}";
         String companyRecordsJson = "\"companyRecords\":{\"href\":\"" + baseUrl + "/api/data/companies\"}";
         String companyRecordJson = "\"companyRecord\":{\"href\":\"" + baseUrl + "/api/data/companies/{id}\",\"templated\":true}";
         String financialDataJson = "\"financialData\":{\"href\":\"" + baseUrl + "/api/data/financial-data\"}";
@@ -121,6 +123,10 @@ public record RootLinksTestCase(
             companiesJson +
             "," +
             marketsJson +
+            "," +
+            marketsDictionaryJson +
+            "," +
+            companiesDictionaryJson +
             "," +
             companyRecordsJson +
             "," +
