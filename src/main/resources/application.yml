@@ -12,6 +12,8 @@ api:
     markets: /api/markets
     marketsDictionary: /api/dictionaries/markets
     companiesDictionary: /api/dictionaries/companies
+    marketRecords: /api/data/markets
+    marketRecord: /api/data/markets/{id}
     companyRecords: /api/data/companies
     companyRecord: /api/data/companies/{id}
     financialData: /api/data/financial-data
